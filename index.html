@@ -1,0 +1,41 @@
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <!-- iOS Autoplay Hook -->
+    <script>
+      document.addEventListener("DOMContentLoaded", function() {
+        const target = document.querySelector('#target');
+        const vid = document.querySelector('#trippy-vid');
+
+        target.addEventListener("targetFound", () => {
+          vid.play();
+        });
+
+        target.addEventListener("targetLost", () => {
+          vid.pause();
+        });
+      });
+    </script>
+
+    <!-- We enable the MindAR image tracking engine and feed it our pre-compiled .mind mathematical target -->
+    <a-scene mindar-image="imageTargetSrc: ./targets.mind;" color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+      
+      <a-assets>
+        <video id="trippy-vid" src="assets/trippy-hologram.mp4" preload="auto" autoplay loop muted playsinline webkit-playsinline></video>
+      </a-assets>
+
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+      
+      <!-- By using targetIndex: 0, this binds to the very first image compiled into our targets.mind file -->
+      <a-entity id="target" mindar-image-target="targetIndex: 0">
+        <!-- Overlay the video perfectly on the 1:1 painting -->
+        <!-- We raise it by 0.05 on the Z axis to prevent z-fighting with the physical image underneath -->
+        <a-video src="#trippy-vid" position="0 0 0.05" width="1" height="1" rotation="0 0 0"></a-video>
+      </a-entity>
+    </a-scene>
+  </body>
+</html>

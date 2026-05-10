@@ -1,0 +1,12 @@
+{
+  "name": "web-ar-tooling",
+  "version": "1.0.0",
+  "description": "Tooling for the Web AR project — compiles image trackers into .mind files",
+  "scripts": {
+    "compile": "node compile-tracker.js",
+    "compile:custom": "node compile-tracker.js --image"
+  },
+  "dependencies": {
+    "playwright": "^1.43.0"
+  }
+}
